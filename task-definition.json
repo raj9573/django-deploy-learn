@@ -1,0 +1,39 @@
+{
+  "family": "django-service",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::383349725075:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "web",
+      "image": "383349725075.dkr.ecr.ap-south-1.amazonaws.com/django-deploy-learn:latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {"name": "DB_HOST", "value": "django-db.ctaqa24w42n3.ap-south-1.rds.amazonaws.com"},
+        {"name": "DB_NAME", "value": "django_db"},
+        {"name": "DB_USER", "value": "django_user"},
+        {"name": "DB_PASSWORD", "value": "strongpassword123"},
+        {"name": "DB_PORT", "value": "5432"},
+        {"name": "REDIS_URL", "value": "redis://clustercfg.django-redis.qmvpy2.aps1.cache.amazonaws.com:6379/0"},
+        {"name": "ALLOWED_HOSTS", "value": "localhost,127.0.0.1"},
+        {"name": "DEBUG", "value": "False"},
+        {"name": "SECRET_KEY", "value": "django-insecure-v*ip*ca8b_hfesm6i^o9ajy963dkeo48xbh4_ly&h4kdswnho#"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/django-deploy-learn",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "web"
+        }
+      }
+    }
+  ]
+}
